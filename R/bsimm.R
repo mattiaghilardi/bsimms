@@ -18,7 +18,8 @@
 #' @param refresh How often to print sampler progress (in iterations);
 #'   default lets the backend choose.
 #' @param ... Further arguments passed on to `cmdstanr`'s
-#'   `$sample()` or `rstan::sampling()`.
+#'   `$sample()` or `rstan::stan()`, depending on `backend`. Some such
+#'   arguments are backend-specific and not portable between the two.
 #' @return An object of class `bsimms_fit`: a list with elements `fit` (the
 #'   raw backend fit object), `backend`, `spec` (internal model
 #'   specification), `stancode`, `standata`, `prior`, and `call`.

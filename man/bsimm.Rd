@@ -131,7 +131,8 @@ per chain (default 1000).}
 default lets the backend choose.}
 
 \item{...}{Further arguments passed on to \code{cmdstanr}'s
-\verb{$sample()} or \code{rstan::sampling()}.}
+\verb{$sample()} or \code{rstan::stan()}, depending on \code{backend}. Some such
+arguments are backend-specific and not portable between the two.}
 }
 \value{
 An object of class \code{bsimms_fit}: a list with elements \code{fit} (the
