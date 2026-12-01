@@ -108,7 +108,7 @@ fit1 <- bsimm(
 #> 
 #> Both chains finished successfully.
 #> Mean chain execution time: 0.1 seconds.
-#> Total execution time: 0.5 seconds.
+#> Total execution time: 0.4 seconds.
 #> 
 fit2 <- bsimm(
   ~Sex,
