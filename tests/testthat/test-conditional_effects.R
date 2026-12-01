@@ -37,9 +37,7 @@ fit <- bsimm(
   iter_warmup = 200,
   iter_sampling = 100,
   seed = 1,
-  refresh = 0,
-  show_messages = FALSE,
-  show_exceptions = FALSE
+  refresh = 0
 )
 fit_interaction <- bsimm(
   formula = ~ elevation * Region + (1 | Pack),
@@ -52,9 +50,7 @@ fit_interaction <- bsimm(
   iter_warmup = 200,
   iter_sampling = 100,
   seed = 1,
-  refresh = 0,
-  show_messages = FALSE,
-  show_exceptions = FALSE
+  refresh = 0
 )
 fit_no_fixed <- bsimm(
   formula = ~ 1 + (1 | Pack),
@@ -67,9 +63,7 @@ fit_no_fixed <- bsimm(
   iter_warmup = 200,
   iter_sampling = 100,
   seed = 1,
-  refresh = 0,
-  show_messages = FALSE,
-  show_exceptions = FALSE
+  refresh = 0
 )
 
 test_that("conditional_effects errors on a non-bsimms_fit object", {
@@ -109,9 +103,7 @@ test_that("conditional_effects's default drops (rather than errors on) a three-w
     iter_warmup = 200,
     iter_sampling = 100,
     seed = 1,
-    refresh = 0,
-    show_messages = FALSE,
-    show_exceptions = FALSE
+    refresh = 0
   )
   ce <- conditional_effects(fit_3way)
   expect_setequal(

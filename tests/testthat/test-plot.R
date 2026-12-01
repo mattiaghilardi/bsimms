@@ -33,9 +33,7 @@ fit <- bsimm(
   iter_warmup = 200,
   iter_sampling = 100,
   seed = 1,
-  refresh = 0,
-  show_messages = FALSE,
-  show_exceptions = FALSE
+  refresh = 0
 )
 fit_1iso <- bsimm(
   formula = ~1,
@@ -48,9 +46,7 @@ fit_1iso <- bsimm(
   iter_warmup = 200,
   iter_sampling = 100,
   seed = 1,
-  refresh = 0,
-  show_messages = FALSE,
-  show_exceptions = FALSE
+  refresh = 0
 )
 
 # plot.bsimms_fit ---------------------------------------------------------

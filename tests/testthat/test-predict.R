@@ -32,9 +32,7 @@ fit <- bsimm(
   iter_warmup = 200,
   iter_sampling = 100,
   seed = 1,
-  refresh = 0,
-  show_messages = FALSE,
-  show_exceptions = FALSE
+  refresh = 0
 )
 
 raw_source_data <- data.frame(
@@ -54,9 +52,7 @@ raw_fit <- bsimm(
   iter_warmup = 200,
   iter_sampling = 100,
   seed = 1,
-  refresh = 0,
-  show_messages = FALSE,
-  show_exceptions = FALSE
+  refresh = 0
 )
 
 # posterior_proportions / fitted_proportions ---------------------------------
@@ -217,9 +213,7 @@ test_that("posterior_proportions samples new levels (gaussian) for a 2-source (D
     iter_warmup = 200,
     iter_sampling = 100,
     seed = 1,
-    refresh = 0,
-    show_messages = FALSE,
-    show_exceptions = FALSE
+    refresh = 0
   )
   newdata <- data.frame(
     elevation = 100,
@@ -446,9 +440,7 @@ test_that("posterior_epred's newdata path handles raw TDF data", {
     iter_warmup = 200,
     iter_sampling = 100,
     seed = 1,
-    refresh = 0,
-    show_messages = FALSE,
-    show_exceptions = FALSE
+    refresh = 0
   )
   newdata <- data.frame(elevation = c(150, 250))
   mu_new <- posterior_epred(fit_raw_tdf, newdata = newdata)
@@ -473,9 +465,7 @@ test_that("posterior_epred's newdata path propagates concentration dependence (m
     iter_warmup = 200,
     iter_sampling = 100,
     seed = 1,
-    refresh = 0,
-    show_messages = FALSE,
-    show_exceptions = FALSE
+    refresh = 0
   )
   newdata <- data.frame(elevation = c(150, 250))
   yrep_new <- posterior_predict(fit_conc, newdata = newdata)
@@ -495,9 +485,7 @@ test_that("posterior_predict's newdata path samples y_rep under residual_only er
     iter_warmup = 200,
     iter_sampling = 100,
     seed = 1,
-    refresh = 0,
-    show_messages = FALSE,
-    show_exceptions = FALSE
+    refresh = 0
   )
   newdata <- data.frame(elevation = c(150, 250))
   yrep_2iso <- posterior_predict(fit_resid_2iso, newdata = newdata)
@@ -515,9 +503,7 @@ test_that("posterior_predict's newdata path samples y_rep under residual_only er
     iter_warmup = 200,
     iter_sampling = 100,
     seed = 1,
-    refresh = 0,
-    show_messages = FALSE,
-    show_exceptions = FALSE
+    refresh = 0
   )
   yrep_1iso <- posterior_predict(fit_resid_1iso, newdata = newdata)
   expect_equal(dim(yrep_1iso), c(100, 2, 1))
@@ -537,9 +523,7 @@ test_that("posterior_predict's newdata path samples y_rep under process_only err
     iter_warmup = 200,
     iter_sampling = 100,
     seed = 1,
-    refresh = 0,
-    show_messages = FALSE,
-    show_exceptions = FALSE
+    refresh = 0
   )
   newdata <- data.frame(elevation = c(150, 250))
   yrep_mv <- posterior_predict(fit_proc_mv, newdata = newdata)
@@ -558,9 +542,7 @@ test_that("posterior_predict's newdata path samples y_rep under process_only err
     iter_warmup = 200,
     iter_sampling = 100,
     seed = 1,
-    refresh = 0,
-    show_messages = FALSE,
-    show_exceptions = FALSE
+    refresh = 0
   )
   yrep <- posterior_predict(fit_proc, newdata = newdata)
   expect_true(all(is.finite(yrep)))
@@ -673,9 +655,7 @@ test_that("posterior_proportions errors when newdata's random slope is missing a
     iter_warmup = 200,
     iter_sampling = 100,
     seed = 1,
-    refresh = 0,
-    show_messages = FALSE,
-    show_exceptions = FALSE
+    refresh = 0
   )
   # Season supplied as plain character, not a pre-levelled factor: with
   # only "Summer"/"Winter" present (no "Spring", the training reference
@@ -725,9 +705,7 @@ nested_fit <- bsimm(
   iter_warmup = 200,
   iter_sampling = 100,
   seed = 1,
-  refresh = 0,
-  show_messages = FALSE,
-  show_exceptions = FALSE
+  refresh = 0
 )
 
 test_that("posterior_proportions correctly handles a nested group term with character newdata", {
@@ -804,9 +782,7 @@ factor_fit <- bsimm(
   iter_warmup = 200,
   iter_sampling = 100,
   seed = 1,
-  refresh = 0,
-  show_messages = FALSE,
-  show_exceptions = FALSE
+  refresh = 0
 )
 
 test_that("posterior_proportions handles a single-row newdata for a factor fixed effect", {
@@ -878,9 +854,7 @@ standardise_fit <- bsimm(
   iter_warmup = 200,
   iter_sampling = 100,
   seed = 1,
-  refresh = 0,
-  show_messages = FALSE,
-  show_exceptions = FALSE
+  refresh = 0
 )
 
 test_that("beta_raw/ilr_global_raw combined with raw X_new reproduce beta/ilr_global combined with hand-standardised Xc_new", {
@@ -928,9 +902,7 @@ test_that("compute_p_fitted uses plain beta/ilr_global (not _raw) when center/sc
     iter_warmup = 200,
     iter_sampling = 100,
     seed = 1,
-    refresh = 0,
-    show_messages = FALSE,
-    show_exceptions = FALSE
+    refresh = 0
   )
   expect_false(fit_unstd$spec$has_beta_raw)
   expect_false(fit_unstd$spec$has_ilr_global_raw)

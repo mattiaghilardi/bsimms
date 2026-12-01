@@ -31,9 +31,7 @@ fit1 <- bsimm(
   iter_warmup = 200,
   iter_sampling = 100,
   seed = 1,
-  refresh = 0,
-  show_messages = FALSE,
-  show_exceptions = FALSE
+  refresh = 0
 )
 fit2 <- bsimm(
   formula = ~ 1 + (1 | Region),
@@ -46,9 +44,7 @@ fit2 <- bsimm(
   iter_warmup = 200,
   iter_sampling = 100,
   seed = 1,
-  refresh = 0,
-  show_messages = FALSE,
-  show_exceptions = FALSE
+  refresh = 0
 )
 
 test_that("loo returns a psis_loo object", {

@@ -31,9 +31,7 @@ fit <- bsimm(
   iter_warmup = 200,
   iter_sampling = 100,
   seed = 1,
-  refresh = 0,
-  show_messages = FALSE,
-  show_exceptions = FALSE
+  refresh = 0
 )
 
 test_that("bayes_R2 returns a summary data frame for every isotope by default", {
