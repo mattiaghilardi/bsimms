@@ -20,6 +20,7 @@ Backend-agnostic accessor returning a \code{posterior::draws_array} regardless
 of whether the model was fit with \code{cmdstanr} or \code{rstan}.
 }
 \examples{
+\dontshow{if (rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))) withAutoprint(\{ # examplesIf}
 \donttest{
 sim <- simulate_bsimms_data(
   ~1,
@@ -46,4 +47,5 @@ fit <- bsimm(
 )
 bsimms_draws(fit, variable = "p_global")
 }
+\dontshow{\}) # examplesIf}
 }

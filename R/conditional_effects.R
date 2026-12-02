@@ -100,7 +100,7 @@
 #'   objects (one per covariate), invisibly; each is also displayed as a
 #'   side effect.
 #' @export
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~Sex,

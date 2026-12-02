@@ -26,6 +26,7 @@ jointly per mixture sample, never held out individually, so the mixture
 sample is the leave-one-out unit -- see \code{\link[=make_stancode]{make_stancode()}}).
 }
 \examples{
+\dontshow{if (rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))) withAutoprint(\{ # examplesIf}
 \donttest{
 sim <- simulate_bsimms_data(
   ~1,
@@ -52,6 +53,7 @@ fit <- bsimm(
 )
 loo(fit)
 }
+\dontshow{\}) # examplesIf}
 }
 \references{
 Vehtari, A., Gelman, A., & Gabry, J. (2017). Practical

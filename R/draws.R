@@ -8,7 +8,7 @@
 #'   `posterior`-style selectors) to extract; `NULL` extracts everything.
 #' @return A `posterior::draws_array`.
 #' @export
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~1,
@@ -194,7 +194,7 @@ extract_array_of_matrices <- function(dm, prefix, dim1, dim2) {
 #'   index), `row` (observation index, into `newdata` or the fitted
 #'   mixture samples), `<var_col>`, and `<value_col>`.
 #' @export
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~1,

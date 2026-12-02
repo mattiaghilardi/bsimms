@@ -46,6 +46,7 @@ cached via \code{\link[=add_criterion]{add_criterion()}}, it is reused (subset t
 recomputed.
 }
 \examples{
+\dontshow{if (rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))) withAutoprint(\{ # examplesIf}
 \donttest{
 sim <- simulate_bsimms_data(
   ~Sex,
@@ -73,6 +74,7 @@ fit <- bsimm(
 )
 bayes_R2(fit)
 }
+\dontshow{\}) # examplesIf}
 }
 \references{
 Gelman, A., Goodrich, B., Gabry, J., & Vehtari, A. (2019).

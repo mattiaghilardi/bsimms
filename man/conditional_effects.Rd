@@ -140,6 +140,7 @@ isotopes are shown one at a time instead (see \code{resp}), since isotopes
 don't share a common scale the way proportions do.
 }
 \examples{
+\dontshow{if (rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))) withAutoprint(\{ # examplesIf}
 \donttest{
 sim <- simulate_bsimms_data(
   ~Sex,
@@ -168,4 +169,5 @@ fit <- bsimm(
 ce <- conditional_effects(fit)
 plot(ce)
 }
+\dontshow{\}) # examplesIf}
 }

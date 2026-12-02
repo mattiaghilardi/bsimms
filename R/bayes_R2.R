@@ -30,7 +30,7 @@
 #' @importFrom rstantools bayes_R2
 #' @export
 #' @export bayes_R2
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~Sex,

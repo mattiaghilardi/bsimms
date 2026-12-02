@@ -32,6 +32,7 @@ automatically instead of recomputing it; \code{"bayes_R2"} is cached purely
 for reuse/comparison.
 }
 \examples{
+\dontshow{if (rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))) withAutoprint(\{ # examplesIf}
 \donttest{
 sim <- simulate_bsimms_data(
   ~1,
@@ -59,4 +60,5 @@ fit <- bsimm(
 fit <- add_criterion(fit, "loo")
 fit$criteria$loo
 }
+\dontshow{\}) # examplesIf}
 }

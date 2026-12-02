@@ -72,6 +72,7 @@ covariate combinations. Use \code{\link[=fitted_proportions]{fitted_proportions(
 (mean/sd or median/mad, with a credible interval) version instead.
 }
 \examples{
+\dontshow{if (rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))) withAutoprint(\{ # examplesIf}
 \donttest{
 sim <- simulate_bsimms_data(
   ~1,
@@ -99,4 +100,5 @@ fit <- bsimm(
 p_arr <- posterior_proportions(fit)
 dim(p_arr)
 }
+\dontshow{\}) # examplesIf}
 }

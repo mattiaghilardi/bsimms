@@ -23,6 +23,7 @@ terms (if any), and the fitting backend used. For posterior summaries,
 use \code{\link[=summary.bsimms_fit]{summary.bsimms_fit()}}.
 }
 \examples{
+\dontshow{if (rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))) withAutoprint(\{ # examplesIf}
 \donttest{
 sim <- simulate_bsimms_data(
   ~1,
@@ -49,4 +50,5 @@ fit <- bsimm(
 )
 fit
 }
+\dontshow{\}) # examplesIf}
 }

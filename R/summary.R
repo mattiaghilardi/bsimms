@@ -11,7 +11,7 @@
 #' @param ... Currently unused.
 #' @return `x`, invisibly.
 #' @export
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~1,
@@ -103,7 +103,7 @@ print.bsimms_fit <- function(x, ...) {
 #' @param ... Currently unused.
 #' @return An object of class `summary.bsimms_fit`.
 #' @export
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~1,

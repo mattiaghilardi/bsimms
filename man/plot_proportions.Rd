@@ -49,6 +49,7 @@ credible intervals across one or more observations (\code{type = "interval"}, a 
 \code{ggplot2}.
 }
 \examples{
+\dontshow{if (rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))) withAutoprint(\{ # examplesIf}
 \donttest{
 sim <- simulate_bsimms_data(
   ~1,
@@ -77,4 +78,5 @@ p_arr <- posterior_proportions(fit)
 plot_proportions(p_arr, type = "interval")
 plot_proportions(p_arr[, 1, , drop = FALSE], type = "density")
 }
+\dontshow{\}) # examplesIf}
 }

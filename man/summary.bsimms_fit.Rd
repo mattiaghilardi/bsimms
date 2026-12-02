@@ -27,6 +27,7 @@ slopes (deviations from that baseline, if any), group-level standard
 deviations (if any), and the error term(s).
 }
 \examples{
+\dontshow{if (rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))) withAutoprint(\{ # examplesIf}
 \donttest{
 sim <- simulate_bsimms_data(
   ~1,
@@ -53,4 +54,5 @@ fit <- bsimm(
 )
 summary(fit)
 }
+\dontshow{\}) # examplesIf}
 }

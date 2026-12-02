@@ -27,7 +27,7 @@
 #' @return A list of plot objects (one per page), invisibly; each is also
 #'   displayed as a side effect if `plot = TRUE`.
 #' @export
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~1,
@@ -137,7 +137,7 @@ plot.bsimms_fit <- function(
 #' @importFrom bayesplot pp_check
 #' @export
 #' @export pp_check
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~1,
@@ -279,7 +279,7 @@ aggregate_ppc_types <- c(
 #'   `"interval"` respectively.
 #' @return A `ggplot` object.
 #' @export
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~1,

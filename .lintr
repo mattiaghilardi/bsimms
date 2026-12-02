@@ -6,12 +6,16 @@ exclusions: list(
       object_length_linter = c(704, 1262), # stan_*_lines() naming family
       object_usage_linter = 130 # codetools false positive, see R/bsimm.R
     ),
+    # @examplesIf's condition must be a single line (confirmed: roxygen2
+    # fails to parse it split across comment-continuation lines), so the
+    # line_length_linter exclusions below at each @examplesIf line are
+    # unavoidable, not a style lapse.
     "R/bayes_R2.R" = list(
-      line_length_linter = 27, # unbreakable reference URL
+      line_length_linter = c(27, 33), # 27: unbreakable reference URL
       commas_linter = 88 # air removes the space after `[,`
     ),
     "R/bsimm.R" = list(
-      line_length_linter = 54, # air doesn't wrap this default value
+      line_length_linter = c(28, 54), # 54: air doesn't wrap this default value
       # codetools false positive: center/scale are passed through to
       # build_bsimms_spec() and genuinely used (confirmed by the test
       # suite and by inspecting generated Stan code directly); codetools
@@ -19,13 +23,21 @@ exclusions: list(
       # error_structure earlier in the same call's argument list.
       object_usage_linter = 79
     ),
-    "R/plot.R" = list(commas_linter = 217), # air removes the space after `[,`
+    "R/conditional_effects.R" = list(line_length_linter = 103),
+    "R/draws.R" = list(line_length_linter = c(11, 197)),
+    "R/loo.R" = list(line_length_linter = c(23, 76, 126, 204)),
+    "R/plot.R" = list(
+      line_length_linter = c(30, 140, 282),
+      commas_linter = 217 # air removes the space after `[,`
+    ),
     "R/predict.R" = list(
+      line_length_linter = c(47, 134, 208, 297, 1376, 1473),
       commas_linter = c(276, 565, 646, 1453) # air removes the space after `[,`
     ),
     "R/spec.R" = list(line_length_linter = 10), # unbreakable @param name list
     "R/standata.R" = list(object_usage_linter = 49), # codetools false positive, see R/bsimm.R
     "R/summary.R" = list(
+      line_length_linter = c(14, 106),
       # lint_package()'s per-file analysis doesn't always resolve a call to
       # an internal function defined in a different R/ file (here,
       # standardisation_label(), defined in R/stancode.R); genuinely used

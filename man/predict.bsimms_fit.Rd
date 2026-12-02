@@ -84,6 +84,7 @@ Returns posterior summaries of the model's posterior predictive draws
 \code{\link[=posterior_predict.bsimms_fit]{posterior_predict.bsimms_fit()}}.
 }
 \examples{
+\dontshow{if (rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))) withAutoprint(\{ # examplesIf}
 \donttest{
 sim <- simulate_bsimms_data(
   ~1,
@@ -110,4 +111,5 @@ fit <- bsimm(
 )
 predict(fit)
 }
+\dontshow{\}) # examplesIf}
 }

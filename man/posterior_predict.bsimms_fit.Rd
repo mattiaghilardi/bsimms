@@ -74,6 +74,7 @@ combinations. Use \code{\link[=predict.bsimms_fit]{predict.bsimms_fit()}} for a 
 instead.
 }
 \examples{
+\dontshow{if (rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))) withAutoprint(\{ # examplesIf}
 \donttest{
 sim <- simulate_bsimms_data(
   ~1,
@@ -101,4 +102,5 @@ fit <- bsimm(
 y_rep <- posterior_predict(fit)
 dim(y_rep)
 }
+\dontshow{\}) # examplesIf}
 }

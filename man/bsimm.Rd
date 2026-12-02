@@ -145,6 +145,7 @@ model (see \code{\link[=make_stancode]{make_stancode()}}), compiles it, and draw
 via MCMC (\code{cmdstanr} preferred, \code{rstan} as a fallback).
 }
 \examples{
+\dontshow{if (rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))) withAutoprint(\{ # examplesIf}
 \donttest{
 sim <- simulate_bsimms_data(
   ~1,
@@ -169,6 +170,7 @@ fit <- bsimm(
   iter_sampling = 500
 )
 }
+\dontshow{\}) # examplesIf}
 }
 \references{
 Moore, J.W., & Semmens, B.X. (2008). Incorporating

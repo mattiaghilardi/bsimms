@@ -85,6 +85,7 @@ Returns posterior summaries of the model's expected mixture isotope
 value \code{mu}, via \code{\link[=posterior_epred.bsimms_fit]{posterior_epred.bsimms_fit()}}.
 }
 \examples{
+\dontshow{if (rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))) withAutoprint(\{ # examplesIf}
 \donttest{
 sim <- simulate_bsimms_data(
   ~1,
@@ -111,4 +112,5 @@ fit <- bsimm(
 )
 fitted(fit)
 }
+\dontshow{\}) # examplesIf}
 }

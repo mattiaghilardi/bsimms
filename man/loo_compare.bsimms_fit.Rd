@@ -36,6 +36,7 @@ as-is; for a \code{bsimms_fit}, a criterion already cached via
 \code{\link[loo:loo_compare]{loo::loo_compare()}}.
 }
 \examples{
+\dontshow{if (rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))) withAutoprint(\{ # examplesIf}
 \donttest{
 sim <- simulate_bsimms_data(
   ~Sex,
@@ -78,4 +79,5 @@ fit2 <- bsimm(
 )
 loo_compare(fit1, fit2)
 }
+\dontshow{\}) # examplesIf}
 }

@@ -79,6 +79,7 @@ Returns posterior summaries of source proportions \code{p}, via
 data (\code{newdata = NULL}) or for new mixture covariate combinations.
 }
 \examples{
+\dontshow{if (rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))) withAutoprint(\{ # examplesIf}
 \donttest{
 sim <- simulate_bsimms_data(
   ~1,
@@ -105,4 +106,5 @@ fit <- bsimm(
 )
 fitted_proportions(fit)
 }
+\dontshow{\}) # examplesIf}
 }

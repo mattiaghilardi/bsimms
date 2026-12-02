@@ -54,6 +54,7 @@ summaries of the source proportions themselves, or
 \code{\link[=conditional_effects]{conditional_effects()}} to see how they vary with a covariate.
 }
 \examples{
+\dontshow{if (rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))) withAutoprint(\{ # examplesIf}
 \donttest{
 sim <- simulate_bsimms_data(
   ~1,
@@ -80,4 +81,5 @@ fit <- bsimm(
 )
 plot(fit)
 }
+\dontshow{\}) # examplesIf}
 }

@@ -20,7 +20,7 @@
 #' @importFrom loo loo
 #' @export
 #' @export loo
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~1,
@@ -73,7 +73,7 @@ loo.bsimms_fit <- function(x, cores = getOption("mc.cores", 1), ...) {
 #' @importFrom loo waic
 #' @export
 #' @export waic
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~1,
@@ -123,7 +123,7 @@ waic.bsimms_fit <- function(x, ...) {
 #' @return `x`, with `x$criteria` updated to include the newly computed
 #'   criterion/criteria.
 #' @export
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~1,
@@ -201,7 +201,7 @@ add_criterion.bsimms_fit <- function(x, criterion = "loo", ...) {
 #' @importFrom loo loo_compare
 #' @export
 #' @export loo_compare
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~Sex,

@@ -25,7 +25,7 @@
 #'   specification), `stancode`, `standata`, `prior`, and `call`.
 #' @inherit make_stancode references
 #' @export
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~1,

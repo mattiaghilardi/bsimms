@@ -44,7 +44,7 @@
 #'   source names attached as the 3rd dimension's `dimnames` (e.g.
 #'   `p_arr[, , "Deer"]`).
 #' @export
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~1,
@@ -131,7 +131,7 @@ posterior_proportions.bsimms_fit <- function(
 #'   `q2.5`, `q97.5`). If `summary = FALSE`, a numeric array
 #'   `[n_draws, n_obs, K]`.
 #' @export
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~1,
@@ -205,7 +205,7 @@ fitted_proportions <- function(
 #' @importFrom rstantools posterior_epred
 #' @export
 #' @export posterior_epred
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~1,
@@ -294,7 +294,7 @@ posterior_epred.bsimms_fit <- function(
 #'   `q2.5`, `q97.5`). If `summary = FALSE`, a numeric array
 #'   `[n_draws, n_obs, length(resp)]`.
 #' @export
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~1,
@@ -1373,7 +1373,7 @@ predict_y_rep_newdata <- function(
 #' @importFrom rstantools posterior_predict
 #' @export
 #' @export posterior_predict
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~1,
@@ -1470,7 +1470,7 @@ posterior_predict.bsimms_fit <- function(
 #'   [posterior::summarise_draws()]); if `FALSE`, an array
 #'   `[n_draws, n_obs, length(resp)]`.
 #' @export
-#' @examples
+#' @examplesIf rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))
 #' \donttest{
 #' sim <- simulate_bsimms_data(
 #'   ~1,

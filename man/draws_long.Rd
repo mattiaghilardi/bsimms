@@ -30,6 +30,7 @@ per (draw, observation, variable) triple, ready for custom plots or
 summaries (e.g. with \code{ggplot2}/\code{ggdist}).
 }
 \examples{
+\dontshow{if (rlang::is_installed("cmdstanr") || (rlang::is_installed("rstan", version = "2.26") && !identical(.Platform$OS.type, "windows"))) withAutoprint(\{ # examplesIf}
 \donttest{
 sim <- simulate_bsimms_data(
   ~1,
@@ -58,4 +59,5 @@ p_arr <- posterior_proportions(fit)
 long <- draws_long(p_arr, var_col = "source", value_col = "proportion")
 head(long)
 }
+\dontshow{\}) # examplesIf}
 }
