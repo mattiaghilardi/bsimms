@@ -139,20 +139,37 @@ bsimm <- function(
   )
 }
 
+#' Which Stan backend is installed at an eligible version (`cmdstanr`
+#' preferred, `rstan` as a fallback).
+#'
+#' @return `"cmdstanr"` or `"rstan"` if an eligible installation is found,
+#'   or `NULL` if neither is available.
+#' @noRd
+available_backend <- function() {
+  if (rlang::is_installed("cmdstanr")) {
+    return("cmdstanr")
+  }
+  ## The "2.26" floor must match the `rstan (>= 2.26)` requirement in
+  ## DESCRIPTION.
+  if (rlang::is_installed("rstan", version = "2.26")) {
+    return("rstan")
+  }
+  NULL
+}
+
 #' Resolve `bsimm()`'s `backend = "auto"` into a concrete, installed
 #' backend (`cmdstanr` preferred, `rstan` as a fallback), or validate that
-#' an explicitly requested backend is actually installed.
+#' an explicitly requested backend is actually installed and, for
+#' `rstan`, meets `bsimms`'s minimum version requirement.
 #'
 #' @param backend `"auto"`, `"cmdstanr"`, or `"rstan"`.
 #' @return `"cmdstanr"` or `"rstan"`.
 #' @noRd
 resolve_backend <- function(backend) {
   if (backend == "auto") {
-    if (requireNamespace("cmdstanr", quietly = TRUE)) {
-      return("cmdstanr")
-    }
-    if (requireNamespace("rstan", quietly = TRUE)) {
-      return("rstan")
+    backend_found <- available_backend()
+    if (!is.null(backend_found)) {
+      return(backend_found)
     }
     cli::cli_abort(
       c(
@@ -178,6 +195,7 @@ resolve_backend <- function(backend) {
   }
   rlang::check_installed(
     backend,
+    version = if (identical(backend, "rstan")) "2.26" else NULL,
     reason = paste0("to use `backend = \"", backend, "\"`.")
   )
   backend
