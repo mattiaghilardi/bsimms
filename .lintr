@@ -3,8 +3,7 @@ encoding: "UTF-8"
 exclusions: list(
     "R/stancode.R" = list(
       line_length_linter = Inf,
-      object_length_linter = c(704, 1262), # stan_*_lines() naming family
-      object_usage_linter = 130 # codetools false positive, see R/bsimm.R
+      object_length_linter = c(704, 1262) # stan_*_lines() naming family
     ),
     # @examplesIf's condition must be a single line (confirmed: roxygen2
     # fails to parse it split across comment-continuation lines), so the
@@ -14,15 +13,7 @@ exclusions: list(
       line_length_linter = c(27, 33), # 27: unbreakable reference URL
       commas_linter = 88 # air removes the space after `[,`
     ),
-    "R/bsimm.R" = list(
-      line_length_linter = c(28, 54), # 54: air doesn't wrap this default value
-      # codetools false positive: center/scale are passed through to
-      # build_bsimms_spec() and genuinely used (confirmed by the test
-      # suite and by inspecting generated Stan code directly); codetools
-      # loses track of argument usage once rlang::arg_match() reassigns
-      # error_structure earlier in the same call's argument list.
-      object_usage_linter = 79
-    ),
+    "R/bsimm.R" = list(line_length_linter = 28),
     "R/conditional_effects.R" = list(line_length_linter = 103),
     "R/draws.R" = list(line_length_linter = c(11, 197)),
     "R/loo.R" = list(line_length_linter = c(23, 76, 126, 204)),
@@ -35,14 +26,6 @@ exclusions: list(
       commas_linter = c(276, 565, 646, 1453) # air removes the space after `[,`
     ),
     "R/spec.R" = list(line_length_linter = 10), # unbreakable @param name list
-    "R/standata.R" = list(object_usage_linter = 49), # codetools false positive, see R/bsimm.R
-    "R/summary.R" = list(
-      line_length_linter = c(14, 106),
-      # lint_package()'s per-file analysis doesn't always resolve a call to
-      # an internal function defined in a different R/ file (here,
-      # standardisation_label(), defined in R/stancode.R); genuinely used
-      # (confirmed above, and by `print(fit)`'s actual output).
-      object_usage_linter = 68
-    ),
+    "R/summary.R" = list(line_length_linter = c(14, 106)),
     "tests/testthat" = list(line_length_linter = Inf) # long, descriptive test_that() titles
   ) # see ?lintr::exclude
