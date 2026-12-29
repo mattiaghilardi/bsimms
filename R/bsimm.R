@@ -5,8 +5,10 @@
 #' via MCMC (`cmdstanr` preferred, `rstan` as a fallback).
 #'
 #' @inheritParams make_stancode
-#' @param backend `"cmdstanr"` or `"rstan"`. Default: `cmdstanr` if
-#'   installed, otherwise `rstan`.
+#' @param backend One of `"auto"` (default: uses `cmdstanr` if installed,
+#'   otherwise falls back to `rstan`; errors if neither is installed),
+#'   `"cmdstanr"`, or `"rstan"` (the latter two force that specific
+#'   backend, erroring if it isn't installed).
 #' @param chains Positive integer, number of MCMC chains (default 4).
 #' @param iter_warmup Positive integer, warmup iterations per chain (default
 #'   1000).

@@ -111,8 +111,10 @@ defaults; see \code{\link[=bsimms_get_prior]{bsimms_get_prior()}}.}
 \item{source_col}{Name of the source-identifier column shared by
 \code{source_data} and \code{tdf_data}. Default \code{"Source"}.}
 
-\item{backend}{\code{"cmdstanr"} or \code{"rstan"}. Default: \code{cmdstanr} if
-installed, otherwise \code{rstan}.}
+\item{backend}{One of \code{"auto"} (default: uses \code{cmdstanr} if installed,
+otherwise falls back to \code{rstan}; errors if neither is installed),
+\code{"cmdstanr"}, or \code{"rstan"} (the latter two force that specific
+backend, erroring if it isn't installed).}
 
 \item{chains}{Positive integer, number of MCMC chains (default 4).}
 
