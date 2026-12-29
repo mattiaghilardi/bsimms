@@ -13,7 +13,7 @@ exclusions: list(
       line_length_linter = c(27, 33), # 27: unbreakable reference URL
       commas_linter = 88 # air removes the space after `[,`
     ),
-    "R/bsimm.R" = list(line_length_linter = 28),
+    "R/bsimm.R" = list(line_length_linter = 30),
     "R/conditional_effects.R" = list(line_length_linter = 103),
     "R/draws.R" = list(line_length_linter = c(11, 197)),
     "R/loo.R" = list(line_length_linter = c(23, 76, 126, 204)),
