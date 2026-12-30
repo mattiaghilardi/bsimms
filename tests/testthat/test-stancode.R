@@ -407,8 +407,7 @@ test_that("generated Stan code is syntactically valid across error structures/da
     f <- tempfile(fileext = ".stan")
     on.exit(unlink(f))
     writeLines(as.character(code), f)
-    mod <- cmdstanr::cmdstan_model(f, compile = FALSE)
-    mod$check_syntax(quiet = TRUE)
+    cmdstanr::check_syntax_stan_file(f, quiet = TRUE)
   }
 
   expect_true(check_syntax(make_stancode(

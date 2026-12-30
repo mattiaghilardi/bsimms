@@ -201,7 +201,7 @@ test_that("make_standata's data list is compatible with make_stancode's generate
   f <- tempfile(fileext = ".stan")
   on.exit(unlink(f))
   writeLines(as.character(code), f)
-  mod <- cmdstanr::cmdstan_model(f, compile = TRUE, quiet = TRUE)
+  mod <- cmdstanr::cmdstan_model(f, quiet = TRUE)
   fit <- mod$sample(
     data = unclass(sdata),
     chains = 1,
@@ -236,7 +236,7 @@ test_that("standardised fixed-effect design matrix compiles and samples at runti
   f <- tempfile(fileext = ".stan")
   on.exit(unlink(f))
   writeLines(as.character(code), f)
-  mod <- cmdstanr::cmdstan_model(f, compile = TRUE, quiet = TRUE)
+  mod <- cmdstanr::cmdstan_model(f, quiet = TRUE)
   fit <- mod$sample(
     data = unclass(sdata),
     chains = 1,
