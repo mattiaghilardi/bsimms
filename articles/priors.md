@@ -24,6 +24,15 @@ than a single fixed default shared across every model and dataset.
 Median and MAD are robust to the skew and outliers common in isotope
 data.
 
+A fixed prior only works well if its scale roughly matches the data’s,
+which breaks down across tracer types of very different magnitude
+(e.g. isotope values are typically order 10⁻¹-10¹, while elemental
+concentrations used in sediment mixing can be 10³-10⁵): `MixSIAR` solves
+this by normalising the tracer data itself so one fixed prior always
+matches, whereas `bsimms` scales the prior to the data instead, leaving
+tracer values on their original scale throughout, including for
+posterior predictive checks.
+
 ## Previewing default priors
 
 [`bsimms_get_prior()`](https://mattiaghilardi.github.io/bsimms/reference/bsimms_get_prior.md)
@@ -83,11 +92,12 @@ Any row can be overridden with
 passed to
 [`bsimm()`](https://mattiaghilardi.github.io/bsimms/reference/bsimm.md)’s
 `prior` argument. A more specific row (naming a `coef`/`resp`/`group`)
-takes precedence over a general `class` default, and a general override
-cascades onto every more specific default row it would otherwise be
-shadowed by, rather than being silently unused.
+takes precedence over a general `class` default. Conversely, a general
+override cascades onto every more specific default row it would
+otherwise be shadowed by, rather than being silently unused. For
+example,
 [`bsimms_get_prior()`](https://mattiaghilardi.github.io/bsimms/reference/bsimms_get_prior.md)
-above pre-fills one `p_global` row per source; a general override with
+above pre-fills one `p_global` row per source. A general override with
 no `group` applies to all three at once:
 
 ``` r
@@ -122,12 +132,12 @@ fit_general$prior[fit_general$prior$class == "p_global", ]
 ```
 
 A `group`-specific override instead only replaces that one source’s row,
-taking precedence over the general one. For example, to additionally
-give Beaver’s share a stronger-than-default concentration:
+taking precedence over the general one. For example, to assign a higher
+concentration to Beaver’s contribution than the default value:
 
 ``` r
 
-fit <- bsimm(
+fit_specific <- bsimm(
   sim$formula,
   mixture_data = sim$mixture_data,
   source_data = sim$source_data,
@@ -148,9 +158,11 @@ fit <- bsimm(
 
 ``` r
 
-fit$prior[fit$prior$class == "p_global" & fit$prior$group == "Beaver", ]
+fit_specific$prior[fit_specific$prior$class == "p_global", ]
 #>  prior    class coef resp  group
 #>      3 p_global           Beaver
+#>      1 p_global             Deer
+#>      1 p_global             Hare
 ```
 
 Several overrides can be combined with
@@ -171,7 +183,7 @@ c(
 Other parameter classes work the same way.
 [`bsimms_get_prior()`](https://mattiaghilardi.github.io/bsimms/reference/bsimms_get_prior.md)’s
 output above shows `resid_prop`’s default is `uniform(0, 20)` for both
-isotopes; `resid_prop` is restricted to non-negative values, so a custom
+isotopes. `resid_prop` is restricted to non-negative values, so a custom
 prior needs a matching, positive-only distribution – e.g. a
 `gamma(2, 2)`, centred near its expected value of 1, for `d13C`:
 

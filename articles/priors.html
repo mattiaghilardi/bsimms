@@ -76,7 +76,7 @@
                         <h4 data-toc-skip class="author">Mattia
 Ghilardi</h4>
             
-            <h4 data-toc-skip class="date">2026-12-02</h4>
+            <h4 data-toc-skip class="date">2026-12-30</h4>
       
       <small class="dont-index">Source: <a href="https://github.com/mattiaghilardi/bsimms/blob/main/vignettes/priors.Rmd" class="external-link"><code>vignettes/priors.Rmd</code></a></small>
       <div class="d-none name"><code>priors.Rmd</code></div>
@@ -104,6 +104,15 @@ own mean and SD (<code>source_mean</code>/<code>source_sd</code>,
 and MAD (median absolute deviation) of the relevant data, rather than a
 single fixed default shared across every model and dataset. Median and
 MAD are robust to the skew and outliers common in isotope data.</p>
+<p>A fixed prior only works well if its scale roughly matches the
+data’s, which breaks down across tracer types of very different
+magnitude (e.g. isotope values are typically order
+10<sup>-1</sup>-10<sup>1</sup>, while elemental concentrations used in
+sediment mixing can be 10<sup>3</sup>-10<sup>5</sup>):
+<code>MixSIAR</code> solves this by normalising the tracer data itself
+so one fixed prior always matches, whereas <code>bsimms</code> scales
+the prior to the data instead, leaving tracer values on their original
+scale throughout, including for posterior predictive checks.</p>
 </div>
 <div class="section level2">
 <h2 id="previewing-default-priors">Previewing default priors<a class="anchor" aria-label="anchor" href="#previewing-default-priors"></a>
@@ -161,11 +170,11 @@ without fitting it:</p>
 <p>Any row can be overridden with <code><a href="../reference/bsimms_prior.html">bsimms_prior()</a></code>, passed to
 <code><a href="../reference/bsimm.html">bsimm()</a></code>’s <code>prior</code> argument. A more specific row
 (naming a <code>coef</code>/<code>resp</code>/<code>group</code>) takes
-precedence over a general <code>class</code> default, and a general
-override cascades onto every more specific default row it would
-otherwise be shadowed by, rather than being silently unused.
-<code><a href="../reference/bsimms_get_prior.html">bsimms_get_prior()</a></code> above pre-fills one
-<code>p_global</code> row per source; a general override with no
+precedence over a general <code>class</code> default. Conversely, a
+general override cascades onto every more specific default row it would
+otherwise be shadowed by, rather than being silently unused. For
+example, <code><a href="../reference/bsimms_get_prior.html">bsimms_get_prior()</a></code> above pre-fills one
+<code>p_global</code> row per source. A general override with no
 <code>group</code> applies to all three at once:</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">fit_general</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bsimm.html">bsimm</a></span><span class="op">(</span></span>
@@ -194,10 +203,10 @@ otherwise be shadowed by, rather than being silently unused.
 <span><span class="co">#&gt;      2 p_global</span></span></code></pre></div>
 <p>A <code>group</code>-specific override instead only replaces that one
 source’s row, taking precedence over the general one. For example, to
-additionally give Beaver’s share a stronger-than-default
-concentration:</p>
+assign a higher concentration to Beaver’s contribution than the default
+value:</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bsimm.html">bsimm</a></span><span class="op">(</span></span>
+<code class="sourceCode R"><span><span class="va">fit_specific</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/bsimm.html">bsimm</a></span><span class="op">(</span></span>
 <span>  <span class="va">sim</span><span class="op">$</span><span class="va">formula</span>,</span>
 <span>  mixture_data <span class="op">=</span> <span class="va">sim</span><span class="op">$</span><span class="va">mixture_data</span>,</span>
 <span>  source_data <span class="op">=</span> <span class="va">sim</span><span class="op">$</span><span class="va">source_data</span>,</span>
@@ -215,9 +224,11 @@ concentration:</p>
 <span>  seed <span class="op">=</span> <span class="fl">1</span></span>
 <span><span class="op">)</span></span></code></pre></div>
 <div class="sourceCode" id="cb5"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">fit</span><span class="op">$</span><span class="va">prior</span><span class="op">[</span><span class="va">fit</span><span class="op">$</span><span class="va">prior</span><span class="op">$</span><span class="va">class</span> <span class="op">==</span> <span class="st">"p_global"</span> <span class="op">&amp;</span> <span class="va">fit</span><span class="op">$</span><span class="va">prior</span><span class="op">$</span><span class="va">group</span> <span class="op">==</span> <span class="st">"Beaver"</span>, <span class="op">]</span></span>
+<code class="sourceCode R"><span><span class="va">fit_specific</span><span class="op">$</span><span class="va">prior</span><span class="op">[</span><span class="va">fit_specific</span><span class="op">$</span><span class="va">prior</span><span class="op">$</span><span class="va">class</span> <span class="op">==</span> <span class="st">"p_global"</span>, <span class="op">]</span></span>
 <span><span class="co">#&gt;  prior    class coef resp  group</span></span>
-<span><span class="co">#&gt;      3 p_global           Beaver</span></span></code></pre></div>
+<span><span class="co">#&gt;      3 p_global           Beaver</span></span>
+<span><span class="co">#&gt;      1 p_global             Deer</span></span>
+<span><span class="co">#&gt;      1 p_global             Hare</span></span></code></pre></div>
 <p>Several overrides can be combined with <code><a href="https://rdrr.io/r/base/c.html" class="external-link">c()</a></code>, e.g. to also
 raise Deer’s concentration at the same time:</p>
 <div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
@@ -231,7 +242,7 @@ raise Deer’s concentration at the same time:</p>
 <p>Other parameter classes work the same way.
 <code><a href="../reference/bsimms_get_prior.html">bsimms_get_prior()</a></code>’s output above shows
 <code>resid_prop</code>’s default is <code>uniform(0, 20)</code> for
-both isotopes; <code>resid_prop</code> is restricted to non-negative
+both isotopes. <code>resid_prop</code> is restricted to non-negative
 values, so a custom prior needs a matching, positive-only distribution –
 e.g. a <code>gamma(2, 2)</code>, centred near its expected value of 1,
 for <code>d13C</code>:</p>
