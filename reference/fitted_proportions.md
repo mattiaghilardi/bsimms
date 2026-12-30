@@ -158,8 +158,8 @@ fit <- bsimm(
 #> Chain 2 finished in 0.3 seconds.
 #> 
 #> Both chains finished successfully.
-#> Mean chain execution time: 0.3 seconds.
-#> Total execution time: 0.7 seconds.
+#> Mean chain execution time: 0.2 seconds.
+#> Total execution time: 0.6 seconds.
 #> 
 fitted_proportions(fit)
 #>    row source      mean         sd       q2.5     q97.5
