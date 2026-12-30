@@ -269,9 +269,23 @@ loo_compare(fit_full, fit_null_cov)
 #> or https://mc-stan.org/loo/reference/loo-glossary.html.
 ```
 
-The best-fitting model is listed first (`elpd_diff = 0`); a positive,
-several-times-larger-than-its-SE `elpd_diff` for the runner-up would
-indicate a real difference in predictive fit.
+The best-fitting model is listed first (`elpd_diff = 0`). A negative
+`elpd_diff` several times larger in magnitude than its SE for the
+runner-up would indicate a real difference in predictive fit.
+
+The warnings and diagnostic flags above are a normal part of PSIS-LOO
+output, not necessarily a sign that either model is wrong. Here,
+`fit_full`’s `diag_elpd` flag (`1 k_psis > 0.7`) means one observation’s
+Pareto-k diagnostic exceeds the reliability threshold for that model’s
+own `elpd_loo` estimate; `fit_null_cov`’s `diag_diff` flag (`N < 100`)
+means `se_diff`/`p_worse` are likely underestimated here, simply because
+this example’s simulated dataset is small (as a rough heuristic, `loo`’s
+own docs suggest doubling `se_diff` for a more conservative estimate in
+that case). Even doubling `se_diff` here, `elpd_diff` is still nearly
+six times larger in magnitude, so the conclusion that `fit_full`
+predicts better than `fit_null_cov` holds regardless. See
+`?pareto-k-diagnostic` and `?loo-glossary` (sections `diag_diff` and
+`diag_elpd`) for the full set of conditions each flags.
 
 ## Bayesian R²
 

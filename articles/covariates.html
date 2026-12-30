@@ -332,9 +332,27 @@ together, are worth including, fit the same data with the null
 <span><span class="co">#&gt; Diagnostic flags present.</span></span>
 <span><span class="co">#&gt; See ?`loo-glossary` (sections `diag_diff` and `diag_elpd`)</span></span>
 <span><span class="co">#&gt; or https://mc-stan.org/loo/reference/loo-glossary.html.</span></span></code></pre></div>
-<p>The best-fitting model is listed first (<code>elpd_diff = 0</code>);
-a positive, several-times-larger-than-its-SE <code>elpd_diff</code> for
-the runner-up would indicate a real difference in predictive fit.</p>
+<p>The best-fitting model is listed first (<code>elpd_diff = 0</code>).
+A negative <code>elpd_diff</code> several times larger in magnitude than
+its SE for the runner-up would indicate a real difference in predictive
+fit.</p>
+<p>The warnings and diagnostic flags above are a normal part of PSIS-LOO
+output, not necessarily a sign that either model is wrong. Here,
+<code>fit_full</code>’s <code>diag_elpd</code> flag
+(<code>1 k_psis &gt; 0.7</code>) means one observation’s Pareto-k
+diagnostic exceeds the reliability threshold for that model’s own
+<code>elpd_loo</code> estimate; <code>fit_null_cov</code>’s
+<code>diag_diff</code> flag (<code>N &lt; 100</code>) means
+<code>se_diff</code>/<code>p_worse</code> are likely underestimated
+here, simply because this example’s simulated dataset is small (as a
+rough heuristic, <code>loo</code>’s own docs suggest doubling
+<code>se_diff</code> for a more conservative estimate in that case).
+Even doubling <code>se_diff</code> here, <code>elpd_diff</code> is still
+nearly six times larger in magnitude, so the conclusion that
+<code>fit_full</code> predicts better than <code>fit_null_cov</code>
+holds regardless. See <code>?pareto-k-diagnostic</code> and
+<code>?loo-glossary</code> (sections <code>diag_diff</code> and
+<code>diag_elpd</code>) for the full set of conditions each flags.</p>
 </div>
 <div class="section level2">
 <h2 id="bayesian-r2">Bayesian R<sup>2</sup><a class="anchor" aria-label="anchor" href="#bayesian-r2"></a>
